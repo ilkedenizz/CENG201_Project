@@ -1,57 +1,55 @@
+package cinema ;
+
 public class CancellationStack {
+    private CancellationNode top ;  //most recent cancellation on top
+    private int count ;// number of items in the stack
 
-    // stack dugum
-    private static class Node {
-        CancellationRecord data;
-        Node next;
+    public CancellationStack () {
+        top= null
+                ;
+        count = 0;
 
-        Node(CancellationRecord data) {
-            this.data = data;
-            this.next = null;
-        }
     }
 
-    private Node top;
-
-    public CancellationStack() {
-        this.top = null;
-    }
-
-    // lıfo yenı dugum
+    //puts a new cancellation record on top of the stack
     public void push(CancellationRecord record) {
-        Node newNode = new Node(record);
-        newNode.next = top;
-        top = newNode;
+        CancellationNode newNode = new CancellationNode(record ) ;
+        newNode.next= top ;
+        top= newNode ;
+        count = count + 1 ;
+
     }
-
-
-    public CancellationRecord pop() {
-        if (top == null) {
-            return null;
+    public Cancellationrecord pop(){
+        if (top== null){
+            return null ; //stack is empty
+            
         }
-        CancellationRecord poppedData = top.data;
+        CancellationRecord removed = top.data ; //save top item
         top = top.next;
-        return poppedData;
+        count = count -1 ;
+        return removed;
+        
+    }
+    public CancellationRecord peek (){
+        if (top == null ) {
+            return null ;
+            
+        }
+        public int size (){ return count ;}
+        
+            
+        public void printStack(){ 
+            if (top== null ){
+                System.out.println (" Stack is empty. ") ;
+                return ;
+                
+            }
+            CancellationNode temp= top ;
+            while (temp != null) {
+                System.out.println(" "+ temp.data);
+                temp = temp.next;
+                        
+            }
     }
 
-
-    public CancellationRecord peek() {
-        if (top == null) {
-            return null;
-        }
-        return top.data;
-    }
-
-    //ustten alta
-    public void printStack() {
-        if (top == null) {
-            System.out.println("No cancellation records in stack.");
-            return;
-        }
-        Node current = top;
-        while (current != null) {
-            System.out.println(current.data);
-            current = current.next;
-        }
-    }
 }
