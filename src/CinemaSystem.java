@@ -1,77 +1,80 @@
+package cinema;
+
 public class CinemaSystem {
+
     private TicketList ticketList;
     private SeatQueue seatQueue;
     private CancellationStack cancellationStack;
+    private int nextTicketId = 200;
+    private int nextSeatNumber = 1;
 
-    // baslat all
     public CinemaSystem() {
-        this.ticketList = new TicketList();
-        this.seatQueue = new SeatQueue();
-        this.cancellationStack = new CancellationStack();
+        ticketList = new TicketList();
+        seatQueue = new SeatQueue();
+        cancellationStack = new CancellationStack();
     }
 
-    // yenı ekle
     public void addTicket(Ticket ticket) {
         ticketList.addTicket(ticket);
     }
 
-    // koltuk bekleme kuyruguna talep
     public void addSeatRequest(SeatRequest request) {
         seatQueue.enqueue(request);
     }
-
-    // ıptal edılen
     public void addCancellationRecord(CancellationRecord record) {
         cancellationStack.push(record);
+        ticketList.removeTicket(record.getTicketId());
     }
 
-    // fıfo
-    public SeatRequest processWaitingCustomer() {
-        SeatRequest processed = seatQueue.dequeue();
-        if (processed != null) {
-            System.out.println("Processed waiting customer: " + processed);
-        } else {
-            System.out.println("No waiting customers to process.");
-        }
-        return processed;
-    }
+    public void processWaitingCustomer() {
+        SeatRequest request = seatQueue.dequeue();
 
-    // sort ıle sıralama
-    public void sortAndPrintTicketsByShowTime() {
-        Ticket[] tickets = ticketList.toArray();
-        if (tickets.length == 0) {
-            System.out.println("No tickets to sort.");
+        if (request == null) {
+            System.out.println("No waiting customers.");
             return;
         }
 
+        Ticket ticket = new Ticket(nextTicketId,
+                "Customer" + request.getCustomerId(),
+                request.getMovieName(),
+                "S" + nextSeatNumber, "19:00");
 
-        for (int i = 1; i < tickets.length; i++) {
-            Ticket key = tickets[i];
-            int j = i - 1;
+        ticketList.addTicket(ticket);
+        nextTicketId++;
+        nextSeatNumber++;
 
-            while (j >= 0 && tickets[j].getShowTime().compareTo(key.getShowTime()) > 0) {
-                tickets[j + 1] = tickets[j];
-                j--;
-            }
-            tickets[j + 1] = key;
-        }
-
-        System.out.println("\n--- Tickets Sorted by Show Time (Insertion Sort) ---");
-        for (Ticket t : tickets) {
-            System.out.println(t);
-        }
+        System.out.println("Processed: " + ticket);
     }
 
-    // ekrana yazdır all
     public void printSystemState() {
-        System.out.println("\n=== CURRENT CINEMA SYSTEM STATE ===");
-        System.out.println("\n[1] Active Ticket Reservations (Linked List):");
+        System.out.println("Active Tickets:");
         ticketList.printList();
 
-        System.out.println("\n[2] Seat Waiting Queue (Queue - Size: " + seatQueue.size() + "):");
+        System.out.println("Waiting Queue:");
         seatQueue.printQueue();
 
-        System.out.println("\n[3] Cancelled Ticket Records (Stack - Top to Bottom):");
+        System.out.println("Cancelled Tickets:");
         cancellationStack.printStack();
+    }
+
+    public void sortTicketsByShowTime() {
+        Ticket[] arr = ticketList.toArray();
+
+        for (int i = 1; i < arr.length; i++) {
+            Ticket key = arr[i];
+            int j = i - 1;
+
+            while (j >= 0 && arr[j].getShowTime()
+                    .compareTo(key.getShowTime()) > 0) {
+                arr[j + 1] = arr[j];
+                j--;
+            }
+
+            arr[j + 1] = key;
+        }
+
+        for (int i = 0; i < arr.length; i++) {
+            System.out.println(arr[i]);
+        }
     }
 }
