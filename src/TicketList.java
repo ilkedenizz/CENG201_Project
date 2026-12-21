@@ -1,101 +1,107 @@
+package cinema ;
+
 public class TicketList {
 
-    // tek yonlu lınkedlıst
-    private static class Node {
-        Ticket data;
-        Node next;
+    private TicketNode head ;
+    private TicketNode tail;
+    private int size;
+    public TicketList(){
+        head= null ;
+        tail= null ;
+        size= 0 ;
 
-        Node(Ticket data) {
-            this.data = data;
-            this.next = null;
-        }
     }
+    public void addTicket(Ticket t){
+        TicketNode newNode= new TicketNode(t);
 
-    private Node head;
+        if (head== null){
+            head = newNode ;
+            tail= newNode ;
 
-    public TicketList() {
-        this.head = null;
-    }
-
-    // yenı bıletı sona eklemek
-    public void addTicket(Ticket t) {
-        Node newNode = new Node(t);
-        if (head == null) {
-            head = newNode;
-            return;
+        }else {
+            tail.next= newNode;
+            tail= newNode;
         }
-        Node current = head;
-        while (current.next != null) {
-            current = current.next;
-        }
-        current.next = newNode;
+        size++;
     }
-
-    // bıletı sılme
-    public boolean removeTicket(int id) {
-        if (head == null) {
+    public boolean removeTicket(int id){
+        if(head==null){
             return false;
-        }
-        if (head.data.getTicketId() == id) {
-            head = head.next;
-            return true;
-        }
-        Node current = head;
-        while (current.next != null && current.next.data.getTicketId() != id) {
-            current = current.next;
-        }
-        if (current.next != null) {
-            current.next = current.next.next;
-            return true;
-        }
-        return false;
-    }
 
-    // bılet nesnesı
-    public Ticket findTicket(int id) {
-        Node current = head;
-        while (current != null) {
-            if (current.data.getTicketId() == id) {
-                return current.data;
+        }
+        if (head.data.getTicketId()== id){
+            head= head.next;
+
+            if (head==null){
+                tail=null ;
+
             }
-            current = current.next;
+            size-- ;
+            return true ;
+
+
+        }
+        TicketNode prev= head;
+        TicketNode temp= head.next;
+
+        while (temp !=null){
+            if (temp.data.getTicketId()== id){
+                prev.next = temp.next;
+
+                if (temp==tail){
+                    tail=prev;
+
+                }
+                size-- ;
+                return true ;
+            }
+            prev= temp;
+            temp= temp.next;
+
+        }
+        return false ;
+
+        
+    }
+    public Ticket findTicket(int id){
+        TicketNode temp =head;
+        
+        while (temp != null){
+            if (temp.data.getTicketId()==id){
+                return temp.data;
+                
+            }
+            temp=temp.next;
+            
         }
         return null;
+        
     }
-
-    // ekrana yazdır
-    public void printList() {
-        if (head == null) {
-            System.out.println("No active ticket reservations.");
-            return;
-        }
-        Node current = head;
-        while (current != null) {
-            System.out.println(current.data);
-            current = current.next;
-        }
+    public int getSize(){  //return list size
+        return size ;
+        
     }
-
-    // lıst to dızı
-    public int size() {
-        int count = 0;
-        Node current = head;
-        while (current != null) {
-            count++;
-            current = current.next;
+    public Ticket [ ] toArray(){
+        Ticket[] arr = new Ticket [size];
+        TicketNode temp= head;
+        int i =0 ;
+        
+        while(temp!=null){
+            arr[i]=temp.data ;
+            i++ ;
+            temp= temp.next ;
+            
         }
-        return count;
+        return arr ;
+        
     }
-
-    // sıralama algorıtmasına verı aktaema ıcın
-    public Ticket[] toArray() {
-        Ticket[] arr = new Ticket[size()];
-        Node current = head;
-        int i = 0;
-        while (current != null) {
-            arr[i++] = current.data;
-            current = current.next;
+    public void printList(){
+        TicketNode temp= head;
+        
+        while(temp!=null){
+            System.out.println(temp.data);
+            temp = temp.next ;
+            
         }
-        return arr;
     }
 }
