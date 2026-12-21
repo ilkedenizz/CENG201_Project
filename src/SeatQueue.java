@@ -1,29 +1,21 @@
+
+package cinema;
+
 public class SeatQueue {
 
-    // kuyruk elemanları
-    private static class Node {
-        SeatRequest data;
-        Node next;
-
-        Node(SeatRequest data) {
-            this.data = data;
-            this.next = null;
-        }
-    }
-
-    private Node front;
-    private Node rear;
+    private SeatRequestNode front;
+    private SeatRequestNode rear;
     private int count;
 
     public SeatQueue() {
-        this.front = null;
-        this.rear = null;
-        this.count = 0;
+        front = null;
+        rear = null;
+        count = 0;
     }
-
-    // yenı koltugu kuyrugun sonuna ekler
+//add request
     public void enqueue(SeatRequest request) {
-        Node newNode = new Node(request);
+        SeatRequestNode newNode = new SeatRequestNode(request);
+
         if (rear == null) {
             front = newNode;
             rear = newNode;
@@ -31,38 +23,36 @@ public class SeatQueue {
             rear.next = newNode;
             rear = newNode;
         }
+
         count++;
     }
 
-    //  FIFO
     public SeatRequest dequeue() {
         if (front == null) {
             return null;
         }
-        SeatRequest removedData = front.data;
+
+        SeatRequest removed = front.data;
         front = front.next;
+
         if (front == null) {
             rear = null;
         }
+
         count--;
-        return removedData;
+        return removed;
     }
 
-    // kuyruktakı talep sayısını dondurur
     public int size() {
         return count;
     }
 
-    // kuyruktakı tum bekleyenler
     public void printQueue() {
-        if (front == null) {
-            System.out.println("Seat waiting queue is empty.");
-            return;
-        }
-        Node current = front;
-        while (current != null) {
-            System.out.println(current.data);
-            current = current.next;
+        SeatRequestNode temp = front;
+
+        while (temp != null) {
+            System.out.println(temp.data);
+            temp = temp.next;
         }
     }
 }
