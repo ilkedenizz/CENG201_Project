@@ -17,6 +17,6 @@ public class CancellationRecord{
     public String toString(){
         return "Ticked ID : " + tickedId + " Customer : " + customerName+ " Cancel Time: " +cancellationTime ;
         
-        
+    
     }
 }
