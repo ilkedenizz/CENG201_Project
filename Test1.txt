@@ -1,0 +1,20 @@
+--- Initial Ticket List ---
+ID : 101, Name : Almina Sarıtaş Movie: InterstellarSeat : A12Time : 19:30
+ID : 102, Name : Samet Durgun Movie: InceptionSeat : B05Time : 21:00
+ID : 103, Name : İlke Karakaş Movie: InterstellarSeat : A13Time : 19:30
+ID : 104, Name : Esma Doğan Movie: The Dark KnightSeat : C08Time : 18:00
+ID : 105, Name : Nilsu Yıldız Movie: Dune: Part TwoSeat : D01Time : 22:15
+
+Removing Ticket #103...
+Removal status: true
+
+Searching for Ticket #102...
+Found: ID : 102, Name : Samet Durgun Movie: InceptionSeat : B05Time : 21:00
+
+--- Final Ticket List ---
+ID : 101, Name : Almina Sarıtaş Movie: InterstellarSeat : A12Time : 19:30
+ID : 102, Name : Samet Durgun Movie: InceptionSeat : B05Time : 21:00
+ID : 104, Name : Esma Doğan Movie: The Dark KnightSeat : C08Time : 18:00
+ID : 105, Name : Nilsu Yıldız Movie: Dune: Part TwoSeat : D01Time : 22:15
+
+Process finished with exit code 0

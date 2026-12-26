@@ -1,0 +1,19 @@
+--- Initial Cancellation Stack (Top to Bottom) ---
+ Ticked ID : 305 Customer : Nilsu Yildiz Cancel Time: 1798294626186
+ Ticked ID : 304 Customer : Esma Dogan Cancel Time: 1798294626086
+ Ticked ID : 303 Customer : Ilke Karakas Cancel Time: 1798294625986
+ Ticked ID : 302 Customer : Samet Durgun Cancel Time: 1798294625886
+ Ticked ID : 301 Customer : Almina Saritas Cancel Time: 1798294625786
+
+Most recent cancellation (peek): Ticked ID : 305 Customer : Nilsu Yildiz Cancel Time: 1798294626186
+
+Popping 2 cancellation records...
+Popped: Ticked ID : 305 Customer : Nilsu Yildiz Cancel Time: 1798294626186
+Popped: Ticked ID : 304 Customer : Esma Dogan Cancel Time: 1798294626086
+
+--- Remaining Cancellation Stack ---
+ Ticked ID : 303 Customer : Ilke Karakas Cancel Time: 1798294625986
+ Ticked ID : 302 Customer : Samet Durgun Cancel Time: 1798294625886
+ Ticked ID : 301 Customer : Almina Saritas Cancel Time: 1798294625786
+
+Process finished with exit code 0

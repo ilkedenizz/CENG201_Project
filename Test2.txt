@@ -1,0 +1,23 @@
+--- Initial Seat Waiting Queue (Size: 8) ---
+Custmer #201 | Movie: Interstellar| Request Time:1798294782906
+Custmer #202 | Movie: Inception| Request Time:1798294783006
+Custmer #203 | Movie: Interstellar| Request Time:1798294783106
+Custmer #204 | Movie: The Dark Knight| Request Time:1798294783206
+Custmer #205 | Movie: Dune: Part Two| Request Time:1798294783306
+Custmer #206 | Movie: Interstellar| Request Time:1798294783406
+Custmer #207 | Movie: Oppenheimer| Request Time:1798294783506
+Custmer #208 | Movie: Inception| Request Time:1798294783606
+
+Processing 3 seat requests (FIFO)...
+Processed: Custmer #201 | Movie: Interstellar| Request Time:1798294782906
+Processed: Custmer #202 | Movie: Inception| Request Time:1798294783006
+Processed: Custmer #203 | Movie: Interstellar| Request Time:1798294783106
+
+--- Remaining Seat Waiting Queue (Size: 5) ---
+Custmer #204 | Movie: The Dark Knight| Request Time:1798294783206
+Custmer #205 | Movie: Dune: Part Two| Request Time:1798294783306
+Custmer #206 | Movie: Interstellar| Request Time:1798294783406
+Custmer #207 | Movie: Oppenheimer| Request Time:1798294783506
+Custmer #208 | Movie: Inception| Request Time:1798294783606
+
+Process finished with exit code 0

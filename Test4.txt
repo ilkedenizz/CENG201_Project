@@ -1,0 +1,40 @@
+Processed: ID : 200, Name : Customer201 Movie: InterstellarSeat : S1Time : 19:00
+Processed: ID : 201, Name : Customer202 Movie: InceptionSeat : S2Time : 19:00
+Processed: ID : 202, Name : Customer203 Movie: OppenheimerSeat : S3Time : 19:00
+Processed: ID : 203, Name : Customer204 Movie: Dune: Part TwoSeat : S4Time : 19:00
+Active Tickets:
+ID : 101, Name : Almina Saritas Movie: InterstellarSeat : A12Time : 19:30
+ID : 102, Name : Samet Durgun Movie: InceptionSeat : B05Time : 21:00
+ID : 103, Name : Ilke Karakas Movie: The Dark KnightSeat : A13Time : 18:00
+ID : 104, Name : Esma Dogan Movie: Dune: Part TwoSeat : C08Time : 22:15
+ID : 105, Name : Nilsu Yildiz Movie: OppenheimerSeat : D01Time : 14:30
+ID : 106, Name : Carlos Sainz Movie: InterstellarSeat : E04Time : 19:30
+ID : 107, Name : Alexander Albon Movie: InceptionSeat : F09Time : 16:45
+ID : 108, Name : Eren Yeager Movie: AvatarSeat : B11Time : 13:00
+ID : 109, Name : Appledelhi Siniz Hesap Lütfen Movie: TenetSeat : C03Time : 20:15
+ID : 110, Name : Pranpriya Manobal Movie: Dune: Part TwoSeat : A01Time : 15:20
+ID : 200, Name : Customer201 Movie: InterstellarSeat : S1Time : 19:00
+ID : 201, Name : Customer202 Movie: InceptionSeat : S2Time : 19:00
+ID : 202, Name : Customer203 Movie: OppenheimerSeat : S3Time : 19:00
+ID : 203, Name : Customer204 Movie: Dune: Part TwoSeat : S4Time : 19:00
+Waiting Queue:
+Custmer #205 | Movie: The Dark Knight| Request Time:1798296573084
+Cancelled Tickets:
+ Ticked ID : 302 Customer : Gwen Stacy Cancel Time: 1798296572834
+ Ticked ID : 301 Customer : Peter Parker Cancel Time: 1798296572734
+ID : 108, Name : Eren Yeager Movie: AvatarSeat : B11Time : 13:00
+ID : 105, Name : Nilsu Yildiz Movie: OppenheimerSeat : D01Time : 14:30
+ID : 110, Name : Pranpriya Manobal Movie: Dune: Part TwoSeat : A01Time : 15:20
+ID : 107, Name : Alexander Albon Movie: InceptionSeat : F09Time : 16:45
+ID : 103, Name : Ilke Karakas Movie: The Dark KnightSeat : A13Time : 18:00
+ID : 200, Name : Customer201 Movie: InterstellarSeat : S1Time : 19:00
+ID : 201, Name : Customer202 Movie: InceptionSeat : S2Time : 19:00
+ID : 202, Name : Customer203 Movie: OppenheimerSeat : S3Time : 19:00
+ID : 203, Name : Customer204 Movie: Dune: Part TwoSeat : S4Time : 19:00
+ID : 101, Name : Almina Saritas Movie: InterstellarSeat : A12Time : 19:30
+ID : 106, Name : Carlos Sainz Movie: InterstellarSeat : E04Time : 19:30
+ID : 109, Name : Appledelhi Siniz Hesap Lütfen Movie: TenetSeat : C03Time : 20:15
+ID : 102, Name : Samet Durgun Movie: InceptionSeat : B05Time : 21:00
+ID : 104, Name : Esma Dogan Movie: Dune: Part TwoSeat : C08Time : 22:15
+
+Process finished with exit code 0
