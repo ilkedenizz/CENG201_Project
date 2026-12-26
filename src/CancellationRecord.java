@@ -1,5 +1,5 @@
 package cinema ;
-public class CancellationRecord{
+public class CancellationRecord{ // stores ınfo 
     private int ticketId ;
     private String customerName ;
     private long cancellationTime ;
